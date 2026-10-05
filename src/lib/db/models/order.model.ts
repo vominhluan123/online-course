@@ -10,6 +10,10 @@ export interface OrderType {
 
   course: Types.ObjectId;
 
+  courseTitle: string;
+
+  userEmail: string;
+
   originalPrice: number; // Giá gốc
 
   salePrice: number; // Giá giảm
@@ -41,12 +45,22 @@ const orderSchema = new Schema<OrderType>(
       required: true,
     },
 
+    userEmail: {
+      type: String,
+      required: true,
+    },
+
     course: {
       type: Types.ObjectId,
       ref: "Course",
       required: true,
+      trim: true,
     },
-
+    courseTitle: {
+      type: String,
+      required: true,
+      trim: true,
+    },
     originalPrice: {
       type: Number,
       required: true,
@@ -73,7 +87,7 @@ const orderSchema = new Schema<OrderType>(
 
     voucher: {
       type: Types.ObjectId,
-      ref: "Voucher",
+      ref: "Coupon",
       default: null,
     },
 

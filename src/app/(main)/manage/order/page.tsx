@@ -9,15 +9,23 @@ const page = async () => {
   const data = orders.map((order) => ({
     _id: order._id.toString(),
     code: order.code,
-    course: order.course?.title ?? "Khóa học đã bị xóa",
+    course: order.course
+      ? order.course.title
+      : order.courseTitle
+        ? `${order.courseTitle} (đã bị xóa)`
+        : "Khóa học đã bị xóa",
     courseId: order.course?._id.toString() ?? "",
-    user: order.user?.email ?? "Người dùng đã bị xóa",
+    user: order.user
+      ? order.user.email
+      : order.userEmail
+        ? `${order.userEmail} (đã bị xóa)`
+        : "Người dùng đã bị xóa",
     userId: order.user?._id.toString() ?? "",
     originalPrice: order.originalPrice,
     salePrice: order.salePrice,
     discount: order.discount,
     total: order.total,
-    voucherCode: order.voucher ?? "-",
+    voucherCode: order.voucher?.code ?? "-",
     status: order.status,
     createdAt: order.createdAt,
   }));

@@ -9,10 +9,22 @@ import { Button } from "../ui/button";
 type CheckoutCardProps = {
   checkoutDetails: {
     code: string;
+
+    originalPrice: number;
+    salePrice: number;
+    discount: number;
     total: number;
+
+    voucher?: {
+      code: string;
+      type: "percent" | "amount";
+      value: number;
+    } | null;
+
     course: {
       title: string;
     };
+
     status: OrderStatus;
   };
 };

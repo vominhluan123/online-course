@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
 
-const url = process.env.MONGODB_URL;
-
 let connection: typeof mongoose | null = null;
 let connectingPromise: Promise<typeof mongoose> | null = null;
 
 export const ConnectToDatabase = async () => {
+  const url = process.env.MONGODB_URL;
+
   if (!url) {
     throw new Error("❌ MONGODB_URL chưa được cấu hình");
   }

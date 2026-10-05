@@ -7,15 +7,21 @@ export type OrderResponse = {
     _id: string;
     title: string;
   } | null;
+  courseTitle: string;
   user: {
     _id: string;
     email: string;
   } | null;
+  userEmail: string;
   originalPrice: number;
   salePrice: number;
   discount: number;
   total: number;
-  voucher?: string;
+  voucher?: {
+    code: string;
+    type: "percent" | "amount";
+    value: number;
+  } | null;
   status: OrderStatus;
   createdAt: string;
 };

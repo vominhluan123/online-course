@@ -7,6 +7,10 @@ export async function getAllOrders(): Promise<OrderResponse[]> {
     const orders = await Order.find()
       .populate("course")
       .populate("user")
+      .populate({
+        path: "voucher",
+        select: "code type value",
+      })
       .sort({
         createdAt: -1,
       })

@@ -14,6 +14,7 @@ import { auth } from "@clerk/nextjs/server";
 import { AlertCircle, CheckCircle, CircleX, Clock3 } from "lucide-react";
 import Image from "next/image";
 
+import { CouponInput } from "@/components/ui/CouponInput";
 import { BookOpen, CirclePlay, FileText, Lock } from "lucide-react";
 import Link from "next/link";
 const page = async ({
@@ -285,6 +286,9 @@ const page = async ({
                 <IconCourse className="size-5 shrink-0"></IconCourse>
                 <span>Có tài liệu kèm theo</span>
               </p>
+            </div>
+            <div className="mt-6">
+              <CouponInput />
             </div>
           </div>
           <PurchaseButton courseId={course._id.toString()} />
