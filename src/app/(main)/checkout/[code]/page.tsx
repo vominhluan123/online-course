@@ -8,7 +8,6 @@ const CheckOut = async ({ params }: { params: Promise<{ code: string }> }) => {
   if (!checkoutDetails) {
     return <div>Không tìm thấy đơn hàng.</div>;
   }
-
   return <CheckoutCard checkoutDetails={checkoutDetails} />;
 };
 export default CheckOut;

@@ -31,7 +31,9 @@ type CheckoutCardProps = {
 
 export default function CheckoutCard({ checkoutDetails }: CheckoutCardProps) {
   const [copiedField, setCopiedField] = useState("");
-
+  const formatPrice = (price: number) => {
+    return price.toLocaleString("vi-VN") + " VNĐ";
+  };
   const handleCopy = async (text: string, field: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -168,6 +170,7 @@ export default function CheckoutCard({ checkoutDetails }: CheckoutCardProps) {
           </div>
 
           <div className="divide-y">
+            {/* Số tài khoản */}
             <div className="flex justify-between px-4 py-3 items-center">
               <span className="text-muted-foreground">Số tài khoản</span>
 
@@ -187,23 +190,72 @@ export default function CheckoutCard({ checkoutDetails }: CheckoutCardProps) {
               </div>
             </div>
 
+            {/* Tên tài khoản */}
             <div className="flex justify-between px-4 py-3">
               <span className="text-muted-foreground">Tên tài khoản</span>
               <span className="font-semibold">Vo Minh Luan</span>
             </div>
 
+            {/* Ngân hàng */}
             <div className="flex justify-between px-4 py-3">
               <span className="text-muted-foreground">Ngân hàng</span>
               <span className="font-semibold">VietinBank</span>
             </div>
 
-            <div className="flex justify-between px-4 py-3 bg-muted/40">
-              <span className="text-muted-foreground">
-                Số tiền cần thanh toán
+            {/* Giá gốc */}
+            <div className="flex justify-between px-4 py-3">
+              <span className="text-muted-foreground">Giá gốc</span>
+              <span className="font-medium">
+                {formatPrice(checkoutDetails.originalPrice)}
               </span>
+            </div>
+
+            {/* Giá khuyến mãi */}
+            {checkoutDetails.salePrice < checkoutDetails.originalPrice && (
+              <div className="flex justify-between px-4 py-3">
+                <span className="text-muted-foreground">Giá khuyến mãi</span>
+                <span className="font-medium">
+                  {formatPrice(checkoutDetails.salePrice)}
+                </span>
+              </div>
+            )}
+
+            {/* Coupon */}
+            {checkoutDetails.voucher && (
+              <div className="flex justify-between px-4 py-3 items-center gap-3">
+                <div>
+                  <span className="text-muted-foreground block">
+                    Mã giảm giá
+                  </span>
+                  <span className="text-sm font-semibold text-primary">
+                    {checkoutDetails.voucher.code}
+                  </span>
+                </div>
+
+                <span className="text-sm font-medium text-muted-foreground">
+                  {checkoutDetails.voucher.type === "percent"
+                    ? `Giảm ${checkoutDetails.voucher.value}%`
+                    : `Giảm ${formatPrice(checkoutDetails.voucher.value)}`}
+                </span>
+              </div>
+            )}
+
+            {/* Số tiền giảm */}
+            {checkoutDetails.discount > 0 && (
+              <div className="flex justify-between px-4 py-3">
+                <span className="text-green-600">Số tiền được giảm</span>
+                <span className="font-semibold text-green-600">
+                  -{formatPrice(checkoutDetails.discount)}
+                </span>
+              </div>
+            )}
+
+            {/* Tổng thanh toán */}
+            <div className="flex justify-between px-4 py-4 items-center bg-muted/40">
+              <span className="font-semibold">Tổng thanh toán</span>
 
               <span className="text-xl font-bold text-red-500">
-                {checkoutDetails.total.toLocaleString("vi-VN")} VNĐ
+                {formatPrice(checkoutDetails.total)}
               </span>
             </div>
           </div>

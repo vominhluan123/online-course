@@ -1,4 +1,4 @@
-import { EmptyState, PurchaseButton } from "@/components/course";
+import { EmptyState } from "@/components/course";
 import { IconCourse, IconPlay, IconUsers } from "@/components/icons";
 import {
   Accordion,
@@ -14,7 +14,7 @@ import { auth } from "@clerk/nextjs/server";
 import { AlertCircle, CheckCircle, CircleX, Clock3 } from "lucide-react";
 import Image from "next/image";
 
-import { CouponInput } from "@/components/ui/CouponInput";
+import CoursePurchaseSection from "@/components/coupon/CoursePurchaseSection";
 import { BookOpen, CirclePlay, FileText, Lock } from "lucide-react";
 import Link from "next/link";
 const page = async ({
@@ -60,6 +60,7 @@ const page = async ({
       />
     );
   }
+
   const getEmbedUrl = (url: string) => {
     try {
       const youtubeUrl = new URL(url);
@@ -79,6 +80,22 @@ const page = async ({
     salePrice !== undefined &&
     salePrice > 0 &&
     salePrice < price;
+  // giá ko hợp lệ
+  if (price === undefined) {
+    return (
+      <EmptyState
+        icon={<CircleX className="size-8 text-destructive" />}
+        title="Không có thông tin giá"
+        description="Khóa học hiện chưa có giá bán hợp lệ."
+        buttonText="Quay lại"
+        href="/"
+        variant="destructive"
+      />
+    );
+  }
+  // Giá thực tế của khóa học trước khi áp dụng coupon
+  const currentPrice = hasDiscount ? salePrice : price;
+
   const formatPrice = (value?: number, fallback = "") =>
     value === undefined ? fallback : value.toLocaleString("vi-VN") + " VNĐ";
   return (
@@ -288,10 +305,13 @@ const page = async ({
               </p>
             </div>
             <div className="mt-6">
-              <CouponInput />
+              <CoursePurchaseSection
+                courseId={course._id.toString()}
+                salePrice={currentPrice!}
+              />
             </div>
           </div>
-          <PurchaseButton courseId={course._id.toString()} />
+          {/* <PurchaseButton courseId={course._id.toString()} /> */}
         </div>
       </div>
     </div>

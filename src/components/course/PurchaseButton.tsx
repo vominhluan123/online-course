@@ -8,9 +8,10 @@ import { toast } from "sonner";
 
 type PurchaseButtonProps = {
   courseId: string;
+  voucherCode?: string;
 };
 
-const PurchaseButton = ({ courseId }: PurchaseButtonProps) => {
+const PurchaseButton = ({ courseId, voucherCode }: PurchaseButtonProps) => {
   const { userId } = useAuth();
 
   const router = useRouter();
@@ -28,7 +29,7 @@ const PurchaseButton = ({ courseId }: PurchaseButtonProps) => {
     }
 
     startTransition(async () => {
-      const res = await createOrder({ courseId });
+      const res = await createOrder({ courseId, voucherCode });
 
       if (!res.success) {
         toast.error(res.message);
