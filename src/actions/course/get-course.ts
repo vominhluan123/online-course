@@ -1,4 +1,4 @@
-import { ConnectToDatabase, Course, CourseSchemaType } from "@/lib/db";
+import { ConnectToDatabase, Course, CourseSchemaType, CourseWithLecturesType } from "@/lib/db";
 import { CourseStatus } from "@/types/course";
 
 // admin
@@ -23,11 +23,11 @@ export async function getAllCourses(): Promise<CourseSchemaType[]> {
 }
 
 // public
-export async function getPublicCourse(): Promise<CourseSchemaType[]> {
+export async function getPublicCourse(): Promise<CourseWithLecturesType[]> {
   try {
     await ConnectToDatabase();
 
-    const course = await Course.find({
+    const courses = await Course.find({
       status: CourseStatus.APPROVED,
       _destroy: false,
     }).populate({
@@ -35,9 +35,15 @@ export async function getPublicCourse(): Promise<CourseSchemaType[]> {
       match: {
         _destroy: false,
       },
+      populate: {
+        path: "lessons",
+        match: {
+          _destroy: false,
+        },
+      },
     });
 
-    return JSON.parse(JSON.stringify(course));
+    return JSON.parse(JSON.stringify(courses));
   } catch (error) {
     console.log(error);
     return [];

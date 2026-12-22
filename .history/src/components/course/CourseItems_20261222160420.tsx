@@ -1,9 +1,9 @@
-import { CourseSchemaType } from "@/lib/db";
+import { CourseWithLecturesType } from "@/lib/db";
 import Image from "next/image";
 import Link from "next/link";
 import { IconStar } from "../icons";
 
-const CourseItems = ({ course }: { course: CourseSchemaType }) => {
+const CourseItems = ({ course }: { course: CourseWithLecturesType }) => {
   const CourseInfo = [
     {
       title: course.rating[0],
@@ -18,7 +18,28 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
     typeof salePrice === "number" &&
     salePrice > 0 &&
     salePrice < price;
+  // Tổng thời lượng khóa học (phút)
+  const totalDuration =
+    course.lectures?.reduce(
+      (total, lecture) =>
+        total +
+        (lecture.lessons?.reduce(
+          (lessonTotal, lesson) => lessonTotal + (lesson.duration || 0),
+          0,
+        ) || 0),
+      0,
+    ) || 0;
 
+  // Định dạng thời lượng
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (hours === 0) return `${remainingMinutes} phút`;
+    if (remainingMinutes === 0) return `${hours} giờ`;
+
+    return `${hours} giờ ${remainingMinutes} phút`;
+  };
   const formatPrice = (value?: number) =>
     value === undefined ? "0" : value.toLocaleString("vi-VN") + " VNĐ";
   return (
@@ -64,10 +85,15 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
             ))}
           </div>
         </div>
-        <div className="flex items-center justify-between mt-auto gap-3">
-          <span className="text-sm py-1 text-muted-foreground px-3 bg-muted rounded-full">
-            30h20p
-          </span>
+        <div className="flex items-center  mt-auto gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm py-1 text-muted-foreground px-3 bg-muted rounded-full">
+              {formatDuration(totalDuration)}
+            </span>
+            <span className="text-sm py-1 text-muted-foreground px-3 bg-muted rounded-full">
+              {course.views || 0} lượt xem
+            </span>
+          </div>
           <div className="flex flex-col items-end sm:flex-row sm:items-center gap-1 sm:gap-2">
             <span className="text-primary font-bold text-base md:text-lg font-heading">
               {formatPrice(hasDiscount ? salePrice : price)}

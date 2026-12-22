@@ -60,6 +60,35 @@ const page = async ({
       />
     );
   }
+  // Tổng số bài học
+  const totalLessons =
+    course.lectures?.reduce(
+      (total, lecture) => total + (lecture.lessons?.length || 0),
+      0,
+    ) || 0;
+
+  // Tổng thời lượng khóa học (phút)
+  const totalDuration =
+    course.lectures?.reduce(
+      (total, lecture) =>
+        total +
+        (lecture.lessons?.reduce(
+          (lessonTotal, lesson) => lessonTotal + (lesson.duration || 0),
+          0,
+        ) || 0),
+      0,
+    ) || 0;
+
+  // Chuyển phút thành giờ và phút
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (hours === 0) return `${remainingMinutes} phút`;
+    if (remainingMinutes === 0) return `${hours} giờ`;
+
+    return `${hours} giờ ${remainingMinutes} phút`;
+  };
 
   const getEmbedUrl = (url: string) => {
     try {
@@ -139,18 +168,20 @@ const page = async ({
         <span className="leading-normal mb-10 text-muted-foreground block">
           {course.desc}
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 mb-10">
           <div className="bg-card text-card-foreground rounded-lg border border-border p-5">
             <h4 className="text-sm">Bài học</h4>
-            <h3 className="font-bold">100</h3>
+            <h3 className="font-bold">{totalLessons}</h3>
           </div>
           <div className="bg-card text-card-foreground rounded-lg border border-border p-5">
             <h4 className="text-sm">Lượt xem</h4>
-            <h3 className="font-bold">100</h3>
+            <h3 className="font-bold">
+              {(course.views || 0).toLocaleString("vi-VN")}
+            </h3>
           </div>
           <div className="bg-card text-card-foreground rounded-lg border border-border p-5">
             <h4 className="text-sm">Thời lượng</h4>
-            <h3 className="font-bold">100</h3>
+            <h3 className="font-bold">{formatDuration(totalDuration)}</h3>
           </div>
         </div>
         <h2 className="text-xl text-primary font-bold mb-2">Yêu cầu</h2>

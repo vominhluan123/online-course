@@ -10,6 +10,7 @@ export type CourseClient = {
   price?: number;
   sale_price?: number;
   status?: CourseStatus;
+  views?: number;
 
   lectures?: {
     _id: string;
@@ -18,7 +19,7 @@ export type CourseClient = {
     lessons?: {
       _id: string;
       title: string;
-      duration?: string;
+      duration?: number;
       preview?: boolean;
       type?: string;
     }[];

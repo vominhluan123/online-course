@@ -1,9 +1,9 @@
-import { CourseSchemaType } from "@/lib/db";
+import { CourseWithLecturesType } from "@/lib/db";
 import Image from "next/image";
 import Link from "next/link";
 import { IconStar } from "../icons";
 
-const CourseItems = ({ course }: { course: CourseSchemaType }) => {
+const CourseItems = ({ course }: { course: CourseWithLecturesType }) => {
   const CourseInfo = [
     {
       title: course.rating[0],
@@ -18,14 +18,35 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
     typeof salePrice === "number" &&
     salePrice > 0 &&
     salePrice < price;
+  // Tổng thời lượng khóa học (phút)
+  const totalDuration =
+    course.lectures?.reduce(
+      (total, lecture) =>
+        total +
+        (lecture.lessons?.reduce(
+          (lessonTotal, lesson) => lessonTotal + (lesson.duration || 0),
+          0,
+        ) || 0),
+      0,
+    ) || 0;
 
+  // Định dạng thời lượng
+  const formatDuration = (minutes: number) => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (hours === 0) return `${remainingMinutes} phút`;
+    if (remainingMinutes === 0) return `${hours} giờ`;
+
+    return `${hours} giờ ${remainingMinutes} phút`;
+  };
   const formatPrice = (value?: number) =>
     value === undefined ? "0" : value.toLocaleString("vi-VN") + " VNĐ";
   return (
-    <article className="bg-card border text-card-foreground p-3 md:p-4 rounded-xl border-border flex flex-col h-full">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-shadow duration-200 hover:shadow-md">
       <Link
         href={`/course/${course.slug}`}
-        className="block relative aspect-video overflow-hidden rounded-lg"
+        className="relative block aspect-video overflow-hidden"
       >
         <Image
           src={
@@ -35,7 +56,7 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
           }
           fill
           alt={"image-course"}
-          className="object-cover"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           loading="eager"
           sizes="(max-width: 768px) 100vw,
        (max-width: 1024px) 50vw,
@@ -47,15 +68,15 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
           new
         </span> */}
       </Link>
-      <div className="pt-4 flex flex-col flex-1 min-w-0">
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <h3 className="font-bold text-primary font-heading text-base md:text-lg line-clamp-2">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <div className="mb-5 flex min-w-0 flex-1 flex-col gap-3 sm:mb-6">
+          <h3 className="line-clamp-2 min-h-[3rem] font-heading text-base font-bold leading-6 text-primary sm:text-lg">
             {course.title}
           </h3>
-          <div className="flex items-center gap-2  shrink-0">
+          <div className="flex items-center gap-2 self-start">
             {CourseInfo.map((item, index) => (
               <div
-                className="py-1 px-3 flex items-center gap-1 bg-accent text-accent-foreground rounded-full"
+                className="flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-sm text-accent-foreground"
                 key={index}
               >
                 {item.icon("size-4")}
@@ -64,21 +85,26 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
             ))}
           </div>
         </div>
-        <div className="flex items-center justify-between mt-auto gap-3">
-          <span className="text-sm py-1 text-muted-foreground px-3 bg-muted rounded-full">
-            30h20p
-          </span>
-          <div className="flex flex-col items-end sm:flex-row sm:items-center gap-1 sm:gap-2">
-            <span className="text-primary font-bold text-base md:text-lg font-heading">
+        <div className="mt-auto flex flex-col gap-4 border-t border-border pt-4 sm:gap-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground sm:text-sm">
+              {formatDuration(totalDuration)}
+            </span>
+            <span className="rounded-full bg-muted px-3 py-1.5 text-xs text-muted-foreground sm:text-sm">
+              {course.views || 0} lượt xem
+            </span>
+          </div>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-heading text-lg font-bold text-primary sm:text-xl">
               {formatPrice(hasDiscount ? salePrice : price)}
             </span>
             {hasDiscount && (
               <>
-                <span className="text-xs text-muted-foreground line-through">
+                <span className="text-xs text-muted-foreground line-through sm:text-sm">
                   {formatPrice(price)}
                 </span>
 
-                <span className="text-xs px-2 py-0.5 bg-accent text-accent-foreground rounded">
+                <span className="rounded bg-accent px-2 py-0.5 text-xs text-accent-foreground">
                   -{Math.floor(((price - salePrice) / price) * 100)}%
                 </span>
               </>
@@ -87,7 +113,7 @@ const CourseItems = ({ course }: { course: CourseSchemaType }) => {
         </div>
         <Link
           href={`/course/${course.slug}`}
-          className="flex items-center w-full justify-center md:mt-10 mt-6 rounded-lg font-semibold font-heading bg-primary text-primary-foreground h-10 md:h-12 hover:bg-primary/80"
+          className="mt-5 flex h-11 w-full items-center justify-center rounded-lg bg-primary font-heading font-semibold text-primary-foreground transition-colors hover:bg-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:mt-6 sm:h-12"
         >
           Xem chi tiết
         </Link>
