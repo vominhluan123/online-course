@@ -15,6 +15,7 @@ import { AlertCircle, CheckCircle, CircleX, Clock3 } from "lucide-react";
 import Image from "next/image";
 
 import CoursePurchaseSection from "@/components/coupon/CoursePurchaseSection";
+import IncreaseCourseViews from "@/components/course/IncreaseCourseViews";
 import { BookOpen, CirclePlay, FileText, Lock } from "lucide-react";
 import Link from "next/link";
 const page = async ({
@@ -127,9 +128,11 @@ const page = async ({
 
   const formatPrice = (value?: number, fallback = "") =>
     value === undefined ? fallback : value.toLocaleString("vi-VN") + " VNĐ";
+
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[2fr,1fr] gap-6 lg:gap-10 min-h-screen">
       <div>
+        {!isPreview && <IncreaseCourseViews slug={slug} />}
         {isPreview && (
           <div className="mb-4 rounded-lg bg-primary p-3 text-sm text-primary-foreground">
             Bạn đang ở chế độ xem trước
