@@ -6,8 +6,8 @@ import { IconStar } from "../icons";
 const CourseItems = ({ course }: { course: CourseWithLecturesType }) => {
   const CourseInfo = [
     {
-      title: course.rating[0],
-      icon: (className?: string) => <IconStar className={className}></IconStar>,
+      title: `${course.ratingAverage.toFixed(1)} (${course.ratingCount})`,
+      icon: (className?: string) => <IconStar className={className} />,
     },
   ];
   const price = course.price;

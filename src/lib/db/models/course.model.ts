@@ -22,7 +22,8 @@ export type CourseTypeModel = BaseModel & {
   status: CourseStatus;
   author: Types.ObjectId;
   lectures: Types.ObjectId[];
-  rating: number[];
+  ratingAverage: number;
+  ratingCount: number;
   views: number;
   info?: {
     requirements?: string[];
@@ -76,9 +77,16 @@ const courseSchema = new Schema(
         ref: "Lecture",
       },
     ],
-    rating: {
-      type: [Number],
-      default: [5],
+    ratingAverage: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+    ratingCount: {
+      type: Number,
+      default: 0,
+      min: 0,
     },
     views: {
       type: Number,
