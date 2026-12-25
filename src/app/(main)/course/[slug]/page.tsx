@@ -15,6 +15,7 @@ import { AlertCircle, CheckCircle, CircleX, Clock3 } from "lucide-react";
 import Image from "next/image";
 
 import CoursePurchaseSection from "@/components/coupon/CoursePurchaseSection";
+import CourseReviews from "@/components/course/CourseReviews";
 import IncreaseCourseViews from "@/components/course/IncreaseCourseViews";
 import { BookOpen, CirclePlay, FileText, Lock } from "lucide-react";
 import Link from "next/link";
@@ -305,6 +306,11 @@ const page = async ({
             ))}
           </Accordion>
         </div>
+        <CourseReviews
+          courseId={course._id}
+          ratingAverage={course.ratingAverage || 0}
+          ratingCount={course.ratingCount || 0}
+        />
       </div>
       <div>
         <div className="bg-card text-card-foreground rounded-xl p-5 mt-5 border border-border ring-ring">

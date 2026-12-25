@@ -11,7 +11,9 @@ export type CourseClient = {
   sale_price?: number;
   status?: CourseStatus;
   views?: number;
-
+  // Thông tin đánh giá
+  ratingAverage?: number;
+  ratingCount?: number;
   lectures?: {
     _id: string;
     title: string;
