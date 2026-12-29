@@ -5,6 +5,7 @@ import type { HistoryTypeModel } from "@/lib/db/models/history.model";
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { CourseReviewForm } from "../course";
 import LessonSidebar from "./LessonSidebar";
 
 type LearnLayoutProps = {
@@ -33,10 +34,12 @@ const LearnLayout = ({
   return (
     <div
       className={
-        isExpanded ? "grid gap-6" : "grid gap-6 lg:grid-cols-[1fr_350px]"
+        isExpanded
+          ? "grid gap-6"
+          : "grid gap-x-6 gap-y-8 lg:grid-cols-[minmax(0,1fr)_350px]"
       }
     >
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         <div className="group relative overflow-hidden rounded-xl border border-border">
           <div className="aspect-video">
             <iframe
@@ -120,12 +123,14 @@ const LearnLayout = ({
           )}
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-6 text-card-foreground">
-          <h1>{lessonDetails.title}</h1>
+        <div className="rounded-xl border border-border bg-card p-5 text-card-foreground sm:p-6">
+          <h1 className="text-xl font-semibold leading-snug sm:text-2xl">
+            {lessonDetails.title}
+          </h1>
         </div>
 
         {lessonDetails.content && (
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
             <h2 className="mb-4 text-xl font-semibold">Nội dung bài học</h2>
             <article
               className="prose max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline dark:prose-invert"
@@ -136,7 +141,6 @@ const LearnLayout = ({
           </div>
         )}
       </div>
-
       {!isExpanded && (
         <LessonSidebar
           course={course}
@@ -145,6 +149,7 @@ const LearnLayout = ({
           history={history}
         />
       )}
+      <CourseReviewForm courseId={course._id.toString()} />
     </div>
   );
 };

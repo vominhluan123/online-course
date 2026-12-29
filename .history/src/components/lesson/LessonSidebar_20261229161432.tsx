@@ -37,12 +37,14 @@ export default function LessonSidebar({
         completed: checked === true,
       });
       router.refresh();
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const lectures = course.lectures;
   return (
-    <aside className="sticky top-6 flex h-auto max-h-[70vh] flex-col overflow-hidden rounded-xl border border-border bg-card lg:h-[calc(100vh-3rem)] lg:max-h-none">
+    <aside className="sticky top-6 flex h-auto max-h-[5vh] flex-col overflow-hidden rounded-xl border border-border bg-card lg:h-[calc(100vh-3rem)] lg:max-h-none">
       <div className="border-b border-border px-4 py-3">
         <Progress value={history?.percent ?? 0} className="mb-5" />
         <p className="mb-4 text-xs text-muted-foreground">
